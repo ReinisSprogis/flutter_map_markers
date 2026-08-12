@@ -249,7 +249,7 @@ class RenderCanvasMarkerLayer extends RenderBox {
         Rect markerRect = marker.size!(
           screenOffset,
           (meters, latLong) => _metersToPixels(latLong, meters),
-          (latLng, {referencePoint}) => camera.getOffsetFromOrigin(latLng),
+          (latLng) => camera.getOffsetFromOrigin(latLng),
           camera.zoom.ceil(),
         );
         //Cull rect got from marker painter
@@ -312,7 +312,7 @@ class RenderCanvasMarkerLayer extends RenderBox {
       canvas,
       screenOffset,
       (meters, latLong) => _metersToPixels(latLong, meters),
-      (latLng, {referencePoint}) => camera.getOffsetFromOrigin(latLng),
+      (latLng) => camera.getOffsetFromOrigin(latLng),
       camera.zoom.ceil(),
     );
 
@@ -324,7 +324,7 @@ class RenderCanvasMarkerLayer extends RenderBox {
 
        canvas.drawRect(marker.size!(screenOffset,
         (meters, latLong) => _metersToPixels(latLong, meters),
-        (latLng, {referencePoint}) => camera.getOffsetFromOrigin(latLng),
+        (latLng) => camera.getOffsetFromOrigin(latLng),
         camera.zoom.ceil()), debugPaint);
     }
 
@@ -332,7 +332,7 @@ class RenderCanvasMarkerLayer extends RenderBox {
       final hitPath = marker.hitArea!(
         screenOffset,
         (meters, latLong) => _metersToPixels(latLong, meters),
-        (ll, {referencePoint}) => camera.getOffsetFromOrigin(ll),
+        (ll,) => camera.getOffsetFromOrigin(ll),
         camera.zoom.ceil(),
       );
 
@@ -534,7 +534,7 @@ class RenderCanvasMarkerLayer extends RenderBox {
       Path hitPath = marker.hitArea!(
         markerScreenOffset,
         (meters, latLong) => _metersToPixels(latLong, meters),
-        (ll, {referencePoint}) => camera.getOffsetFromOrigin(ll),
+        (ll,) => camera.getOffsetFromOrigin(ll),
         zoom.ceil(),
       );
 
@@ -547,7 +547,7 @@ class RenderCanvasMarkerLayer extends RenderBox {
       final Rect bounds = marker.size!(
         markerScreenOffset,
         (meters, latLong) => _metersToPixels(latLong, meters),
-        (ll, {referencePoint}) => camera.getOffsetFromOrigin(ll),
+        (ll) => camera.getOffsetFromOrigin(ll),
         zoom.ceil(),
       );
 

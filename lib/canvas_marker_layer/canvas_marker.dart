@@ -6,7 +6,7 @@ typedef CanvasPainter =
       Canvas canvas,
       Offset center,
       double Function(double meters, coord.LatLng position) metersToPixels,
-      Offset Function(coord.LatLng latLng, {coord.LatLng? referencePoint})
+      Offset Function(coord.LatLng latLng,)
       latLngToPixelOffset,
       int zoomLevel,
     );
@@ -15,7 +15,7 @@ typedef HitArea =
     Path Function(
       Offset center,
       double Function(double meters, coord.LatLng position) metersToPixels,
-      Offset Function(coord.LatLng latLng, {coord.LatLng? referencePoint})
+      Offset Function(coord.LatLng latLng, )
       latLngToPixelOffset,
       int zoomLevel,
     );
@@ -24,7 +24,7 @@ typedef MarkerSize =
     Rect Function(
       Offset center,
       double Function(double meters, coord.LatLng position) metersToPixels,
-      Offset Function(coord.LatLng latLng, {coord.LatLng? referencePoint})
+      Offset Function(coord.LatLng latLng, )
       latLngToPixelOffset,
       int zoomLevel,
     );
