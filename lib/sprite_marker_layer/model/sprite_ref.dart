@@ -1,12 +1,13 @@
 /// Reference to a sprite inside a SpriteAtlasSet.
 class SpriteRef {
   /// Index inside SpriteAtlasSet
+  /// Defaults to 0 if null, which is the first atlas in the set.
   final int atlas;
 
   /// Index inside SpriteAtlas.sprites
   final int sprite;
 
-  const SpriteRef(this.atlas, this.sprite);
+  const SpriteRef(int? atlas, this.sprite) : atlas = atlas ?? 0;
 
   /// A constant representing an empty SpriteRef, where both atlas and sprite indices are set to -1.
   static const SpriteRef empty = SpriteRef(-1, -1);

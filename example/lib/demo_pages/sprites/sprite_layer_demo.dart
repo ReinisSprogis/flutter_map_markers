@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -19,7 +20,7 @@ class SpriteLayerDemo extends StatefulWidget {
 }
 
 class _SpriteLayerDemoState extends State<SpriteLayerDemo>
-    with SingleTickerProviderStateMixin {
+    {
   SpriteAtlasSet? _spriteAtlasSet;
   late final AnimationPlayer _animationPlayer;
   List<SpriteSequenceMarker> markers = [];
@@ -31,25 +32,27 @@ class _SpriteLayerDemoState extends State<SpriteLayerDemo>
   void initState() {
     super.initState();
 
-    _animationPlayer = AnimationPlayer(vsync: this)
-      ..onPlayerStop = () {
-        print('Animation Player Stopped');
-      };
+    // _animationPlayer = AnimationPlayer(vsync: this)
+    //   ..onPlayerStop = () {
+    //     print('Animation Player Stopped');
+    //   };
 
-    Future.microtask(() async {
-      await _loadAtlas();
-    });
+  //   WidgetsBinding.instance.addPostFrameCallback((_) {
+  //   _loadAtlas();
+  // });
   }
 
   Future<SpriteAtlas> _getAtlas() async {
-    final image = await SpriteUtil.loadAtlasImageFromAssets(
+    final ui.Image image = await SpriteUtil.loadAtlasImageFromAssets(
       'assets/puffy_gems.png',
     );
     final spriteAtlas = SpriteAtlas.custom(
       image: image,
       sprites: PuffyGems.sprites,
     );
+  
     return spriteAtlas;
+    
   }
 
   @override
@@ -61,7 +64,7 @@ class _SpriteLayerDemoState extends State<SpriteLayerDemo>
   Future<void> _loadAtlas() async {
     final atlas = await _getAtlas();
     _spriteAtlasSet = SpriteAtlasSet([atlas]);
-    _generateSprites(1);
+   _generateSprites(1);
     _animationPlayer.markers = markers;
   }
 
@@ -70,7 +73,7 @@ class _SpriteLayerDemoState extends State<SpriteLayerDemo>
     final Random randomgen = Random(42);
     //random rotation and scale for each marker
     flutterMarkers = [];
-    setState(() {
+    
       markers = List<SpriteSequenceMarker>.generate(count, (index) {
         final position = Utility.clusterPoint(
           london,
@@ -164,6 +167,7 @@ class _SpriteLayerDemoState extends State<SpriteLayerDemo>
         );
       });
       markerCount = count;
+      setState(() {
     });
     _animationPlayer.markers = markers;
     if (!_animationPlayer.isRunning) {
@@ -173,12 +177,21 @@ class _SpriteLayerDemoState extends State<SpriteLayerDemo>
 
   @override
   Widget build(BuildContext context) {
+   return Scaffold(
+  body:  FlutterMap(
+    options: MapOptions(
+      initialCenter: LatLng(51.5074, -0.1278),
+      initialZoom: 5,
+    ),
+    children: [
+      PerformanceOverlay.allEnabled(),
+    ],
+  ),
+);
     return Scaffold(
-      appBar: AppBar(title: const Text('Gemstone Demo')),
-      drawer: const AppDrawer(),
-      body: _spriteAtlasSet == null
-          ? const Center(child: CircularProgressIndicator())
-          : Stack(
+     // appBar: AppBar(title: const Text('Gemstone Demo')),
+    //  drawer: const AppDrawer(),
+      body:  Stack(
               children: [
                 FlutterMap(
                   options: MapOptions(
@@ -193,14 +206,14 @@ class _SpriteLayerDemoState extends State<SpriteLayerDemo>
                       urlTemplate:
                           'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
                     ),
-                    if (showFlutterMarkers)
-                      MarkerLayer(markers: flutterMarkers),
-                    if (!showFlutterMarkers)
-                      SpriteMarkerLayer(
-                        atlases: _spriteAtlasSet!,
-                        markers: markers,
-                        animationPlayer: _animationPlayer,
-                      ),
+                    // if (showFlutterMarkers)
+                    //   MarkerLayer(markers: flutterMarkers),
+                    // if (!showFlutterMarkers)
+                    //   SpriteMarkerLayer(
+                    //     atlases: _spriteAtlasSet!,
+                    //     markers: markers,
+                    //     animationPlayer: _animationPlayer,
+                    //   ),
                   ],
                 ),
                 Positioned(
@@ -213,7 +226,7 @@ class _SpriteLayerDemoState extends State<SpriteLayerDemo>
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Column(
-                      mainAxisSize: MainAxisSize.min,
+                     mainAxisSize: MainAxisSize.min,
                       children: [
                         Row(
                           children: [
@@ -231,6 +244,10 @@ class _SpriteLayerDemoState extends State<SpriteLayerDemo>
                                   },
                                   child: const Text('5000'),
                                 ),
+                                TextButton(
+                                onPressed: () {},
+                                child: const Text('10000'),
+                              ),
                                 TextButton(
                                   onPressed: () {
                                     _generateSprites(10000);
@@ -259,27 +276,27 @@ class _SpriteLayerDemoState extends State<SpriteLayerDemo>
                                 ),
                               ],
                             ),
-                            Center(
-                              child: Text(
-                                'Marker Count: $markerCount',
-                                style: const TextStyle(fontSize: 16),
-                              ),
-                            ),
-                            Spacer(),
+                            // Center(
+                            //   child: Text(
+                            //     'Marker Count: $markerCount',
+                            //     style: const TextStyle(fontSize: 16),
+                            //   ),
+                            // ),
+                           // Spacer(),
                           ],
                         ),
-                        Expanded(
-                          child: Slider(
-                            label: 'Marker Count: $markerCount',
-                            min: 1,
-                            max: 50000,
-                            value: markerCount.toDouble(),
-                            onChanged: (v) {
-                              markerCount = v.toInt();
-                              _generateSprites(markerCount);
-                            },
-                          ),
-                        ),
+                        // Expanded(
+                        //   child: Slider(
+                        //     label: 'Marker Count: $markerCount',
+                        //     min: 1,
+                        //     max: 50000,
+                        //     value: markerCount.toDouble(),
+                        //     onChanged: (v) {
+                        //       markerCount = v.toInt();
+                        //       _generateSprites(markerCount);
+                        //     },
+                        //   ),
+                        // ),
                       ],
                     ),
                   ),
@@ -293,19 +310,19 @@ class _SpriteLayerDemoState extends State<SpriteLayerDemo>
                   ),
               ],
             ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          if (_animationPlayer.isRunning) {
-            _animationPlayer.stop();
-          } else {
-            _animationPlayer.start();
-          }
-          setState(() {});
-        },
-        child: Icon(
-          _animationPlayer.isRunning ? Icons.pause : Icons.play_arrow,
-        ),
-      ),
+      // floatingActionButton: FloatingActionButton(
+      //   onPressed: () {
+      //     if (_animationPlayer.isRunning) {
+      //       _animationPlayer.stop();
+      //     } else {
+      //       _animationPlayer.start();
+      //     }
+      //     setState(() {});
+      //   },
+      //   child: Icon(
+      //     _animationPlayer.isRunning ? Icons.pause : Icons.play_arrow,
+      //   ),
+      // ),
     );
   }
 }

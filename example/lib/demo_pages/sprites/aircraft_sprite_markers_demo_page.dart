@@ -222,7 +222,7 @@ class _AircraftSpriteMarkerDemoPageState
       _markers[i] = SpriteFrameMarker(
         id: marker.id,
         position: LatLng(newLat, newLng),
-        currentSpriteRef: SpriteRef(0, frameIndex),
+        currentSpriteRef: SpriteRef(null,frameIndex),
         scale: marker.scale,
         rotation: newRotation,
         counterRotate: marker.counterRotate,
@@ -319,6 +319,9 @@ class _AircraftSpriteMarkerDemoPageState
           rotation: rotation,
           position: position,
           currentSpriteRef: SpriteRef(0, _markers.length % 2),
+          onTap:(){
+            //perform action on tap
+          }
         ),
       );
       markerCount = _markers.length;

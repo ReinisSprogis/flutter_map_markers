@@ -131,6 +131,7 @@ class _LatLongToOffsetDemoPageState extends State<LatLongToOffsetDemoPage> {
         final Offset offsetPosition = latLngToPixelOffset(
           previousPosition ?? london,
         );
+        
         // Draw background line for better visibility
         canvas.drawLine(center, offsetPosition, backgroundLinePaint);
         canvas.drawLine(center, offsetPosition, linePaint);

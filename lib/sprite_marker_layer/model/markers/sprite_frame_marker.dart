@@ -35,7 +35,6 @@ class SpriteFrameMarker extends SpriteMarker<SpriteFrameMarker> {
     super.isVisible = true,
     this.spriteSizeInMeters = false,
     super.transform = Offset.zero,
-    super.onUpdate,
   });
 
   @override

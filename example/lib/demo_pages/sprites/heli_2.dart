@@ -4,6 +4,7 @@
 
 
 import 'package:flutter_map_markers/flutter_map_markers.dart';
+import 'package:latlong2/latlong.dart';
 
 class Heli2 {
   Heli2._();
@@ -15,4 +16,6 @@ class Heli2 {
 
   static SpriteInfo get h5 => sprites[0];
   static SpriteInfo get h6 => sprites[1];
+
+  final myMarker = SpriteSequenceMarker(id: 'id', position: LatLng(12, 12), sequences: []);
 }

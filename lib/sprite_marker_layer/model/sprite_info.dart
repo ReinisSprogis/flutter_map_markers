@@ -1,44 +1,52 @@
 /// Information about a single sprite within a sprite atlas.
 class SpriteInfo {
   /// Creates sprite information with position and size within an atlas.
+  /// Creates sprite information with position and size within an atlas.
+  ///
+  /// If the sprite has not been trimmed, [sourceWidth] and [sourceHeight]
+  /// default to [width] and [height], while [offsetX] and [offsetY]
+  /// default to 0.
   const SpriteInfo({
     this.id,
     required this.x,
     required this.y,
     required this.width,
     required this.height,
-    required this.sourceWidth,
-    required this.sourceHeight,
-    required this.offsetX,
-    required this.offsetY,
-  });
-
-  /// Optional unique identifier for the sprite.
+    int? sourceWidth,
+    int? sourceHeight,
+    this.offsetX = 0,
+    this.offsetY = 0,
+  })  : sourceWidth = sourceWidth ?? width,
+        sourceHeight = sourceHeight ?? height;
+  
   final String? id;
-
-  /// X position of the sprite in the atlas.
+  /// X position of the sprite within the atlas image.
   final int x;
-
-  /// Y position of the sprite in the atlas.
+  /// Y position of the sprite within the atlas image.
   final int y;
 
-  /// Width of the sprite in the atlas.
+  /// Width of the sprite within the atlas image.
   final int width;
 
-  /// Height of the sprite in the atlas.
+  /// Height of the sprite within the atlas image.
   final int height;
 
-  /// Original untrimmed size width of the sprite before packing.
+  /// Original untrimmed width of the sprite before packing.
+  ///
+  /// Defaults to [width] when the sprite is not trimmed.
   final int sourceWidth;
-  
-  /// Original untrimmed size height of the sprite before packing.
+
+  /// Original untrimmed height of the sprite before packing.
+  ///
+  /// Defaults to [height] when the sprite is not trimmed.
   final int sourceHeight;
 
-  /// Position X of trimmed rect inside original image
+  /// X position of the trimmed rectangle inside the original image.
   final int offsetX;
 
-  /// Position Y of trimmed rect inside original image
+  /// Y position of the trimmed rectangle inside the original image.
   final int offsetY;
+
 
   @override
   bool operator ==(Object other) =>
