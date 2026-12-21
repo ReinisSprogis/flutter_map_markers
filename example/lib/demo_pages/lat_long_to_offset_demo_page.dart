@@ -122,28 +122,29 @@ class _LatLongToOffsetDemoPageState extends State<LatLongToOffsetDemoPage> {
       ..style = PaintingStyle.stroke;
     return CanvasMarker(
       position: position,
-      painter: (canvas, center, metersToPixels, latLngToPixelOffset, zoomLevel) {
-        // Draw circle at marker position
-        final double radius = 10.0;
-        canvas.drawCircle(center, radius, circlePaint);
+      painter:
+          (canvas, center, metersToPixels, latLngToPixelOffset, zoomLevel) {
+            // Draw circle at marker position
+            final double radius = 10.0;
+            canvas.drawCircle(center, radius, circlePaint);
 
-        // Draw line from center to previous marker position or London if first marker
-        final Offset offsetPosition = latLngToPixelOffset(
-          previousPosition ?? london,
-        );
-        // Draw background line for better visibility
-        canvas.drawLine(center, offsetPosition, backgroundLinePaint);
-        canvas.drawLine(center, offsetPosition, linePaint);
+            // Draw line from center to previous marker position or London if first marker
+            final Offset offsetPosition = latLngToPixelOffset(
+              previousPosition ?? london,
+            );
+            // Draw background line for better visibility
+            canvas.drawLine(center, offsetPosition, backgroundLinePaint);
+            canvas.drawLine(center, offsetPosition, linePaint);
 
-        // Draw arrowhead at the end of the line (at the target position)
-        _drawArrowhead(
-          canvas,
-          center,
-          offsetPosition,
-          linePaint,
-          backgroundLinePaint,
-        );
-      },
+            // Draw arrowhead at the end of the line (at the target position)
+            _drawArrowhead(
+              canvas,
+              center,
+              offsetPosition,
+              linePaint,
+              backgroundLinePaint,
+            );
+          },
     );
   }
 

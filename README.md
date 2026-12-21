@@ -1,353 +1,207 @@
-<div align="center">
-  <h1>Flutter Map Markers</h1>
-  
-  <img src="https://github.com/ReinisSprogis/flutter_map_markers/raw/main/screenshots/asset_one.png" alt="Flutter Map Markers example screenshot" width="100%"/>
-  
-  <img src="https://github.com/ReinisSprogis/flutter_map_markers/raw/main/screenshots/asset_two.png" alt="Flutter Map Markers example screenshot" width="100%"/>
-  
-  <p>Canvas based marker rendering for <a href="https://pub.dev/packages/flutter_map">flutter_map</a></p>
-</div>
+# Flutter Map Markers
 
-<hr>
+Draw interactive markers on a single canvas in [flutter_map](https://pub.dev/packages/flutter_map).
+Use a pin, label or icon preset, or draw your own shapes with Flutter's Canvas API.
+The layer handles taps, skips off-screen markers and can keep markers upright when the map rotates.
 
-<h2>Overview</h2>
+![Example map with canvas markers](https://github.com/ReinisSprogis/flutter_map_markers/raw/main/screenshots/asset_one.png)
 
-<p>
-  <code>flutter_map_markers</code> is a plugin for <a href="https://pub.dev/packages/flutter_map">flutter_map</a> package that provides a flexible canvas based marker layer. It enables you to render interactive markers directly on the map using Canvas.
-</p>
+## Installation
 
-<strong>This is the initial release. There might be bugs or missing features. Use with caution in production. Please report any issues or feature requests you have and give feedback on your experience.</strong>
-<p>If you find this useful, consider supporting <a href="https://github.com/sponsors/ReinisSprogis">me</a>.</p>
-
-<h2>Features</h2>
-
-<ul>
-  <li><strong>Interactive markers</strong> - Support for tap</li>
-  <li><strong>Custom hit area</strong> - Define custom hit areas for complex marker shapes</li>
-  <li><strong>Marker rotation</strong> - Counter-rotate markers to maintain orientation during map rotation</li>
-  <li><strong>Culling</strong> - Automatically cull markers outside the visible viewport</li>
-  <li><strong>Preset shapes and markers</strong> - Built in marker presets for common marker types</li>
-  <li><strong>Flexible rendering</strong> - Full control over marker appearance using Canvas API</li>
-  <li><strong>Zoom level Awareness</strong> - Change marker graphics based on current zoom level</li>
-</ul>
-
-<h2>Getting Started</h2>
-
-<h3>Installation</h3>
-
-<p>Add <code>flutter_map_markers</code> to your <code>pubspec.yaml</code>:</p>
+Version `0.2.0` requires **Flutter 3.47.0 or later** and **Dart 3.13.0 or later**.
+Add these entries to your app's `pubspec.yaml` and run `flutter pub get`.
 
 ```yaml
 dependencies:
-  flutter_map_markers: ^0.1.1
-  flutter_map: add latest version
-  latlong2: add latest version
+  flutter:
+    sdk: flutter
+  flutter_map: ^8.4.0
+  flutter_map_markers: ^0.2.0
+  latlong2: ^0.10.1
+  material_ui: ^1.14.0
+
+flutter:
+  uses-material-design: true
 ```
 
-<p>Then run:</p>
+The example below imports `material_ui` directly. If you only use the marker API,
+the library brings in `material_ui` as a dependency. Enable `uses-material-design`
+when using Material icons, including the default pin in `MarkerPresets.iconMarker`.
 
-```bash
-flutter pub get
-```
+### Upgrading from 0.1.x
 
-<h3>Import</h3>
+- Update your version constraints as shown above, including `latlong2` if you use 0.9.x.
+- The marker API is unchanged. For code using Material widgets, icons or colors,
+  replace `package:flutter/material.dart` with `package:material_ui/material_ui.dart`.
+  See [Flutter's migration guide](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui)
+  for app-wide migration steps.
+- If you need an older Flutter SDK, stay on the compatible 0.1.x release.
+
+## Quick start
+
+Paste this into `lib/main.dart` and tap the pin to show its label.
+This example runs without a tile server. To display a basemap, insert your
+provider's `TileLayer` before `CanvasMarkerLayer` and include the provider's attribution.
 
 ```dart
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_markers/flutter_map_markers.dart';
-import 'package:latlong2/latlong.dart';
-```
+import 'package:latlong2/latlong.dart' hide Path;
+import 'package:material_ui/material_ui.dart';
 
-<h2>Usage</h2>
+void main() => runApp(const MaterialApp(home: MarkerMap()));
 
-<h3>Basic Example</h3>
+class MarkerMap extends StatelessWidget {
+  const MarkerMap({super.key});
 
-<p>Create a simple map with canvas markers:</p>
-
-```dart
-FlutterMap(
-  options: MapOptions(
-    initialCenter: LatLng(51.5074, -0.1278),
-    initialZoom: 10,
-  ),
-  children: [
-    TileLayer(
-      urlTemplate: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-      userAgentPackageName: 'your.package.name',
-    ),
-    CanvasMarkerLayer(
-      markers: [
-        CanvasMarker(
-          position: LatLng(51.5074, -0.1278),
-          painter: (canvas, center, metersToPixels, latLngToPixelOffset, zoomLevel) {
-            final paint = Paint()
-              ..color = Colors.blue
-              ..style = PaintingStyle.fill;
-            
-            canvas.drawCircle(center, 10, paint);
-          },
-        ),
-      ],
-    ),
-  ],
-)
-```
-
-<h3>Using <code>MarkerPresets</code></h3>
-<p>There are several built-in marker presets to help you get started quickly.</p>
-<p>You can chose to either to use the full marker preset or just the path for more customization. Or you can use it as an example how to construct your own.</p>
-<h4>Markers</h4>
-<p>Marker presets are available in the <code>MarkerPresets</code> class for common marker shapes and parameters.</p>
-<ul>
-<li>
-<p><code>MarkerPresets.raindropMarker()</code> a standard raindrop shaped marker. </p>
-<p><code>MarkerPresets.textMarker()</code> places a text marker with customizable text.</p>
-<p><code>MarkerPresets.iconMarker()</code> places an icon on the map. Defaults to Icons.location_pin as a marker pin.</p>
-</li>
-</ul>
-To use a preset marker simply call a static method from the <code>MarkerPresets</code> class:
-
-```dart
-    final marker = MarkerPresets.raindropMarker(
-      position: position,
-      radius: 12,
+  @override
+  Widget build(BuildContext context) {
+    const london = LatLng(51.5074, -0.1278);
+    return Scaffold(
+      body: FlutterMap(
+        options: const MapOptions(initialCenter: london, initialZoom: 12),
+        children: [
+          CanvasMarkerLayer(
+            markers: [
+              MarkerPresets.raindropMarker(
+                position: london,
+                onTap: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('London')),
+                  );
+                },
+              ),
+            ],
+          ),
+        ],
+      ),
     );
-```
-<p>Paths</p>
-<p>You can use path from <code>MarkerPresets</code> if you want the shape but more customization.</p>
-<ul>
-<li>
-<p><code>MarkerPresets.ballMarkerPath()</code> A path as a ball with knob pointing to location. Returns (path, center) where center is a center of the ball.</p>
-<p><code>MarkerPresets.raindropMarkerPath()</code> More curved path for a raindrop shape. Returns (path, center) where center is the center of the circular part of the raindrop.</p>
-</li>
-</ul>
-<p>To use a preset path simply call a static method from the <code>MarkerPresets</code> class inside your painter function:</p>
-<p>You can then use centerPosition to draw additional content centered on the ball.</p>
-
-```dart
-CanvasMarker(
-  position: LatLng(51.5074, -0.1278),
-  painter: (canvas, center, metersToPixels, latLngToPixelOffset, zoomLevel) {
-    final (path, markerCenterPosition) = MarkerPresets.ballMarkerPath(
-      center,
-      ballRadius: 15,
-    );
-    
-    final paint = Paint()
-      ..color = Colors.red
-      ..style = PaintingStyle.fill;
-    canvas.drawPath(path, paint);
-    canvas.drawCircle(markerCenterPosition, 5, Paint()..color = Colors.white);
-  },
-)
-```
-<h3 id="size">Size</h3>
-<p>The <code>size</code> function allows you to define the bounding rectangle of the marker for hit testing and culling purposes.</p>
-<p>If not provided, then culling will happen based on the single point position of the marker and markers might disappear before fully leaving the screen.</p>
-<p>It is recommended to provide accurate bounds for better performance and interaction.</p>
-<p>It is used for <a href="#hit-testing">hit testing</a> if no custom hitArea is provided.</p>
-
-```dart
-CanvasMarker(
-  position: LatLng(51.5074, -0.1278),
-  size: (center, metersToPixels, latLngToPixelOffset, zoomLevel) {
-    // Define a bounding box of 20x20 pixels around the center
-    // If you use metersToPixels or latLngToPixelOffset when painting marker, then use the same here to get correct size.
-    return Rect.fromCenter(center: center, width: 20, height: 20);
-  },
-  painter: (canvas, center, metersToPixels, latLngToPixelOffset, zoomLevel) {
-    final paint = Paint()..color = Colors.green;
-    canvas.drawCircle(center, 10, paint);
-  },
-)
+  }
+}
 ```
 
-<h3>Interactive Markers</h3>
-<p> Currently only onTap is supported, but more gesture callbacks will be added in future releases. </p>
-<p>Provide hitArea that returns Path to define precise hit areas for markers.</p>
-<p>If no hitArea is provided, the bounding rectangle returned by size function will be used.</p>
-<p>If both, hitArea and size are not provided, the marker will not be interactive.</p>
-<p>See <a href="#size">size</a> for more details.</p>
+## Marker presets
 
-<h3 id="hit-testing">Custom Hit Detection</h3>
-<p>You can define precise hit areas for complex marker shapes.</p>
-<p>Provide a hitArea function that returns a Path representing the clickable area of the marker.</p>
-<p>
+All presets take a `position`, accept an optional `onTap` callback and stay
+upright by default. Pass `rotate: false` to let a preset turn with the map.
 
-```dart
-CanvasMarker(
-  position: LatLng(51.5074, -0.1278),
-  painter: (canvas, center, metersToPixels, latLngToPixelOffset, zoomLevel) {
-    final (path, _) = MarkerPresets.ballMarkerPath(center, ballRadius: 15);
-    final paint = Paint()..color = Colors.purple;
-    canvas.drawPath(path, paint);
-  },
-  hitArea: (center, metersToPixels, latLngToPixelOffset, zoomLevel) {
-    final (path, _) = MarkerPresets.ballMarkerPath(center, ballRadius: 15);
-    return path;
-  },
-  onTap: () {
-    print('Accurate hit detection!');
-  },
-)
-```
-
-<h3>Advanced: Drawing with Icons and Text</h3>
-<p>You can use <code>TextPainter</code> to draw icons or text on your markers.</p>
-<p>If using TextPainter, make sure to call <code>layout()</code> outside painting for better performance.</p>
-<p>Overall don't create new objects unnecessarily inside the painter function to avoid unnecessary allocations during rendering.</p>
+| Preset | Options |
+| --- | --- |
+| `MarkerPresets.raindropMarker` | Set the radius, fill, border and inner circle colors. The tip anchors the pin to its coordinates. |
+| `MarkerPresets.textMarker` | Supply `text`. Set `zoomLevelTransition` to display a dot below a chosen zoom level. |
+| `MarkerPresets.iconMarker` | Supply `color`. Choose an `iconData`, `size` and `alignment`. The default icon is `Icons.location_pin`. |
 
 ```dart
-final textPainter = TextPainter(
-  textAlign: TextAlign.center,
-  textDirection: TextDirection.ltr,
+final station = MarkerPresets.iconMarker(
+  position: const LatLng(51.5033, -0.1132),
+  iconData: Icons.train,
+  color: Colors.indigo,
+  size: 32,
 );
 
-final icon = Icons.place;
-textPainter.text = TextSpan(
-  text: String.fromCharCode(icon.codePoint),
-  style: TextStyle(
-    fontSize: 20,
-    fontFamily: icon.fontFamily,
-    color: Colors.white,
-  ),
+final label = MarkerPresets.textMarker(
+  position: const LatLng(51.5055, -0.0754),
+  text: 'Tower Bridge',
+  zoomLevelTransition: 12,
 );
-
-textPainter.layout();
-
-final bgPaint = Paint()..color = Colors.orange;
-CanvasMarker(
-  position: LatLng(51.5074, -0.1278),
-  painter: (canvas, center, metersToPixels, latLngToPixelOffset, zoomLevel) {
-    // Draw marker background
-    final (path, iconCenter) = MarkerPresets.ballMarkerPath(center, ballRadius: 15);
-    canvas.drawPath(path, bgPaint);
-    
-    // Draw icon
-    final iconOffset = iconCenter - Offset(
-      textPainter.width / 2,
-      textPainter.height / 2,
-    );
-    textPainter.paint(canvas, iconOffset);
-  },
-)
 ```
 
-<h3>Layer Configuration</h3>
-<p>Configure the <code>CanvasMarkerLayer</code> with various options:</p>
-<p><strong>Showing debug rectangles and hit areas can help during development and troubleshooting size inconsistencies.</strong></p>
+![More marker styles in the example app](https://github.com/ReinisSprogis/flutter_map_markers/raw/main/screenshots/asset_two.png)
+
+## Custom painting and taps
+
+A `CanvasMarker` needs a geographic `position` and a `painter`. The painter draws
+on the canvas and returns `void`. For a custom pin, `ballMarkerPath` and
+`raindropMarkerPath` each return a path and the center of the circular part.
+Use that center to place an icon, a label or a second shape.
 
 ```dart
-CanvasMarkerLayer(
-  markers: myMarkers,
-  showDebugRect: false,          // Show size debug rectangles around markers
-  showDebugHitArea: false,       // Show debug hit areas
-  drawHitMarkerLast: true,       // Draw tapped marker on top
-  cullMarkers: true,             // Cull off-screen markers
-)
+CanvasMarker buildPin(LatLng position, VoidCallback onTap) {
+  final fill = Paint()..color = Colors.deepPurple;
+  final dot = Paint()..color = Colors.white;
+
+  (Path, Offset) shape(Offset anchor) =>
+      MarkerPresets.ballMarkerPath(anchor, ballRadius: 15);
+
+  return CanvasMarker(
+    position: position,
+    rotate: true,
+    painter: (canvas, anchor, metersToPixels, latLngToPixelOffset, zoomLevel) {
+      final (path, center) = shape(anchor);
+      canvas.drawPath(path, fill);
+      canvas.drawCircle(center, 5, dot);
+    },
+    size: (anchor, _, _, _) => shape(anchor).$1.getBounds(),
+    hitArea: (anchor, _, _, _) => shape(anchor).$1,
+    onTap: onTap,
+  );
+}
 ```
 
-<h2>API Reference</h2>
+The quick start hides `latlong2`'s `Path` so this painter can use Flutter's
+`Path` without an import conflict.
 
-<h3>CanvasMarker</h3>
+### Bounds and hit testing
 
-<table>
-  <tr>
-    <th>Property</th>
-    <th>Type</th>
-    <th>Description</th>
-  </tr>
-  <tr>
-    <td><code>position</code></td>
-    <td><code>LatLng</code></td>
-    <td>Geographic position of the marker</td>
-  </tr>
-  <tr>
-    <td><code>size</code></td>
-    <td><code>MarkerSize?</code></td>
-    <td>Define the size of the marker</td>
-  </tr>
-  <tr>
-    <td><code>painter</code></td>
-    <td><code>CanvasPainter</code></td>
-    <td>Function to draw the marker on canvas</td>
-  </tr>
-  <tr>
-    <td><code>hitArea</code></td>
-    <td><code>HitArea?</code></td>
-    <td>Custom hit detection path</td>
-  </tr>
-  <tr>
-    <td><code>rotate</code></td>
-    <td><code>bool</code></td>
-    <td>Counter-rotate marker with map rotation</td>
-  </tr>
-  <tr>
-    <td><code>onTap</code></td>
-    <td><code>Function?</code></td>
-    <td>Callback for tap events</td>
-  </tr>
-</table>
+- `size` returns a `Rect` in canvas coordinates. Include the whole drawing so it
+  stays visible while its anchor moves off-screen. Without `size`, the layer
+  culls by the anchor alone.
+- `hitArea` returns a `Path` for precise taps. It takes precedence over `size`.
+  With only `size`, the whole rectangle accepts taps. With neither, the marker
+  receives no taps.
+- `onTap` runs when the user presses and releases on the same marker.
+- `rotate` defaults to `false` on custom markers. Set it to `true` for upright labels.
 
-<h3>CanvasMarkerLayer</h3>
+### Painter callbacks
 
-<table>
-  <tr>
-    <th>Property</th>
-    <th>Type</th>
-    <th>Description</th>
-  </tr>
-  <tr>
-    <td><code>markers</code></td>
-    <td><code>List&lt;CanvasMarker&gt;</code></td>
-    <td>List of markers to render</td>
-  </tr>
-  <tr>
-    <td><code>showDebugRect</code></td>
-    <td><code>bool</code></td>
-    <td>Display debug rectangles (default: false)</td>
-  </tr>
-  <tr>
-    <td><code>showDebugHitArea</code></td>
-    <td><code>bool</code></td>
-    <td>Display debug hit areas (default: false)</td>
-  </tr>
-  <tr>
-    <td><code>drawHitMarkerLast</code></td>
-    <td><code>bool</code></td>
-    <td>Draw hit marker on top (default: false)</td>
-  </tr>
-  <tr>
-    <td><code>cullMarkers</code></td>
-    <td><code>bool</code></td>
-    <td>Enable marker culling (default: true)</td>
-  </tr>
-</table>
-
-<h3>Painter Function Signature</h3>
+The `CanvasPainter` type has the following signature.
 
 ```dart
-Rect Function(
+void Function(
   Canvas canvas,
   Offset center,
-  double Function(double meters, LatLng? position) metersToPixels,
+  double Function(double meters, LatLng position) metersToPixels,
   Offset Function(LatLng latLng, {LatLng? referencePoint}) latLngToPixelOffset,
   int zoomLevel,
 )
 ```
 
-<p><strong>Parameters:</strong></p>
+`center` is the projected marker anchor in logical pixels. Use
+`metersToPixels(100, position)` for a 100-meter radius at the marker's latitude,
+or `latLngToPixelOffset(otherPoint)` to draw a line to another coordinate.
+The layer rounds the map zoom up to the next integer for `zoomLevel`.
 
-<ul>
-  <li><code>canvas</code> - The canvas to draw on</li>
-  <li><code>center</code> - The marker's center position in pixels</li>
-  <li><code>metersToPixels</code> - Convert meters to pixels at current zoom and position</li>
-  <li><code>latLngToPixelOffset</code> - Convert lat/lng coordinates to pixel offsets</li>
-  <li><code>zoomLevel</code> - Current map zoom level</li>
-</ul>
+The `size` and `hitArea` callbacks receive the same arguments except for the
+canvas. Apply the same zoom and distance calculations to drawing and tap areas.
+Reuse paints and lay out static text with `TextPainter.layout()` outside the painter.
 
-<h2>Example App</h2>
+## Layer options
 
-<p>
-  Check out the complete example in the <code>example/</code> folder, which demonstrates:
-</p>
+Pass a `List<CanvasMarker>` to `CanvasMarkerLayer(markers: ...)` and adjust
+the following options as needed.
+
+| Option | Default | Effect |
+| --- | --- | --- |
+| `cullMarkers` | `true` | Skip painting markers outside the viewport. |
+| `drawHitMarkerLast` | `false` | Repaint the tapped marker on top of overlapping markers. |
+| `showDebugRect` | `false` | Outline each supplied `size` rectangle in red. |
+| `showDebugHitArea` | `false` | Outline each supplied `hitArea` path in purple. |
+
+## Run the example
+
+From a checkout of this repository, run the [example app](example/README.md)
+against the local package.
+
+```sh
+cd example
+flutter pub get
+flutter run
+```
+
+Open the navigation drawer to try animated pins, price labels, icon markers,
+distance calculations and custom paths. In **Marker Demo**, use the slider to
+change the number of markers from 100 to 20,000.
+
+[Report an issue](https://github.com/ReinisSprogis/flutter_map_markers/issues) ·
+[Changelog](CHANGELOG.md) · [License](LICENSE) ·
+[Sponsor the project](https://github.com/sponsors/ReinisSprogis)

@@ -1,18 +1,17 @@
 name: flutter_map_markers
-description: "Plugin for flutter_map to draw markers on map using canvas API with created presets."
-version: 0.1.2
+description: Draw interactive markers on a single canvas in flutter_map, with built-in pin, text and icon presets, custom painters and precise hit testing.
+version: 0.2.0
 repository: https://github.com/ReinisSprogis/flutter_map_markers
 issue_tracker: https://github.com/ReinisSprogis/flutter_map_markers/issues
 funding:
   - https://github.com/sponsors/ReinisSprogis
-  
+
 topics:
   - flutter-map
   - map
   - markers
   - canvas
 
-# This package should support all Flutter platforms. But tested only on windows/web/android so far.
 platforms:
   android:
   ios:
@@ -21,19 +20,18 @@ platforms:
   web:
   windows:
 
-
 environment:
-  sdk: ^3.10.0
-  flutter: ">=1.17.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  flutter_map: ^8.3.1
-  latlong2: ">=0.9.1 <0.11.0"
-  vector_math: ^2.2.0
-
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
   material_ui: ^1.14.0
+  vector_math: ^2.4.4
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
