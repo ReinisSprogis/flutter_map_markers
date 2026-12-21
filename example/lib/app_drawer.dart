@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map_markers_example/demo_pages/animated_marker_demo_page.dart';
 import 'package:flutter_map_markers_example/demo_pages/ball_marker_demo_page.dart';
 import 'package:flutter_map_markers_example/demo_pages/circles_demo_page.dart';
