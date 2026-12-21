@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_markers/canvas_marker_layer/canvas_marker.dart';
 import 'package:flutter_map_markers/canvas_marker_layer/canvas_marker_layer.dart';
@@ -99,8 +99,9 @@ class _CirclesDemoPageState extends State<CirclesDemoPage> {
   void _closeMarker() {
     if (selectedMarker == null ||
         _isTransitioning ||
-        _currentCardKey?.currentState == null)
+        _currentCardKey?.currentState == null) {
       return;
+    }
 
     setState(() {
       _isTransitioning = true;

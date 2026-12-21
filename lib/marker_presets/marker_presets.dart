@@ -1,12 +1,12 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_map_markers/canvas_marker_layer/canvas_marker.dart';
 import 'package:latlong2/latlong.dart' hide Path;
+import 'package:material_ui/material_ui.dart';
 
 /// A collection of preset marker shapes and their corresponding CanvasMarker generators.
 class MarkerPresets {
-  ///Returns a ball shaped Path and the center of the ball.
+  /// Returns a ball shaped Path and the center of the ball.
   static (Path path, Offset arcCenter) ballMarkerPath(
     Offset center, {
     double ballRadius = 25,
@@ -72,7 +72,7 @@ class MarkerPresets {
     return (path, arcCenter);
   }
 
-  ///Returns a raindrop shaped Path and the center of the circular part of the raindrop.
+  /// Returns a raindrop shaped Path and the center of the circular part of the raindrop.
   /// The bottom of the raindrop is at the provided [bottom] Offset.
   /// [radius] defines the radius of the circular part of the raindrop.
   /// The center of the circular part is located 2 * radius above the bottom point.
@@ -135,7 +135,7 @@ class MarkerPresets {
     return (path, Offset(cx, cy));
   }
 
-  ///Generates a raindrop marker at the given position.
+  /// Generates a raindrop marker at the given position.
   ///
   /// [position]: The geographical position of the marker.
   ///
@@ -369,7 +369,8 @@ class MarkerPresets {
   ///
   /// [position]: The geographical position of the marker.
   ///
-  /// [iconData]: The icon data to display.
+  /// [iconData] defaults to [Icons.location_pin]. Enable `uses-material-design`
+  /// in the app's pubspec when using Material icons.
   ///
   /// [color]: The color of the icon.
   ///
@@ -396,6 +397,7 @@ class MarkerPresets {
           color: color,
           fontSize: size,
           fontFamily: iconData.fontFamily,
+          package: iconData.fontPackage,
         ),
       ),
       textDirection: TextDirection.ltr,

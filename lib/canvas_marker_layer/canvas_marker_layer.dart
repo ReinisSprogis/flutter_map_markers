@@ -3,7 +3,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_markers/canvas_marker_layer/canvas_marker.dart';
 import 'package:flutter_map_markers/canvas_marker_layer/canvas_marker_render_layer.dart';
 
-/// A layer that displays a list of [CanvasMarker]s on a FlutterMap using
+/// Paints interactive [CanvasMarker]s on a single canvas inside a [FlutterMap].
 class CanvasMarkerLayer extends StatelessWidget {
   /// The list of markers to display on the map.
   final List<CanvasMarker> markers;
@@ -11,7 +11,7 @@ class CanvasMarkerLayer extends StatelessWidget {
   /// Whether to show debug marker bounds rectangles.
   final bool showDebugRect;
 
-  //// Whether to show debug hit areas for markers.
+  /// Whether to show debug hit areas for markers.
   final bool showDebugHitArea;
 
   /// If you perform hit testing, this determines whether the hit marker is drawn last.

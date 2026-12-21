@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map_markers_example/demo_pages/marker_demo_page.dart';
 
 void main() {

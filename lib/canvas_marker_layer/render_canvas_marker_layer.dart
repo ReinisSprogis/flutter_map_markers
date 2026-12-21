@@ -1,16 +1,16 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_markers/canvas_marker_layer/canvas_marker.dart';
 import 'package:latlong2/latlong.dart' hide Path;
-import 'package:vector_math/vector_math_64.dart' hide Colors;
+import 'package:material_ui/material_ui.dart' show Colors;
+import 'package:vector_math/vector_math_64.dart' show Vector3;
 
 /// A render object that draws [CanvasMarker]s and performs marker hit testing.
 ///
 /// ## Why this exists
 ///
-/// `flutter_map` is typically wrapped in a [GestureDetector] and/or has its own
+/// `flutter_map` is typically wrapped in a `GestureDetector` and/or has its own
 /// gesture handling for panning, zooming, and rotation. When markers are
 /// implemented as separate widgets on top of the map, taps often go through the
 /// Flutter gesture arena and can:
@@ -137,20 +137,14 @@ class RenderCanvasMarkerLayer extends RenderBox {
   }
 
   RenderCanvasMarkerLayer({
-    required List<CanvasMarker> markers,
-    required MapCamera camera,
-    int? lastSelectedMarkerIndex,
-    bool paintDebugRect = false,
-    bool paintDebugHitArea = false,
-    bool cullMarkers = true,
-    bool drawHitMarkerLast = false,
-  }) : _markers = markers,
-       _camera = camera,
-       _lastSelectedMarkerIndex = lastSelectedMarkerIndex,
-       _paintDebugRect = paintDebugRect,
-       _paintDebugHitArea = paintDebugHitArea,
-       _cullMarkers = cullMarkers,
-       _drawHitMarkerLast = drawHitMarkerLast;
+    required this._markers,
+    required this._camera,
+    this._lastSelectedMarkerIndex,
+    this._paintDebugRect = false,
+    this._paintDebugHitArea = false,
+    this._cullMarkers = true,
+    this._drawHitMarkerLast = false,
+  });
 
   // Getters and setters
   List<CanvasMarker> get markers => _markers;
